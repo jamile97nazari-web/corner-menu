@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <title>پروژه شماره 7 تمرین</title>
+    <style>
+      .course-title {
+        font-size: 34px;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+      }
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: #ededed;
+      }
+      .circle-menu {
+        position: fixed;
+        bottom: 1em;
+        right: 1em;
+      }
+      .circle-menu .menu-btn {
+        display: block;
+        width: 3.5em;
+        height: 3.5em;
+        border-radius: 50%;
+        background-color: #e97be3;
+        color: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        text-align: center;
+        line-height: 3.8;
+      }
+      .active .menu-btn {
+        box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+      }
+      .circle-menu .menu-btn:active {
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.4);
+      }
+      .circle-menu .menu-btn i {
+        font-size: 1.3em;
+        transition: transform 0.2s;
+      }
+      .active .menu-btn:hover i {
+        transform: rotate(-45deg);
+      }
+      .circle-menu::after {
+        content: "";
+        width: 3.5em;
+        height: 3.5em;
+        background-color: #e775dd;
+        border-radius: 50%;
+        top: 0;
+        right: 0;
+        display: block;
+        transition: all 0.3s ease;
+        position: absolute;
+        z-index: -2;
+      }
+      .active::after {
+        transform: scale3d(5.5, 5.5, 1);
+        transition: cubic-bezier(0.68, 1.5, 0.28, 1);
+      }
+      .circle-menu .item-wrapper .menu-item {
+        position: absolute;
+        top: 0.2em;
+        right: 0.2em;
+        display: block;
+        width: 3em;
+        height: 3em;
+        color: #fff;
+        z-index: -1;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 3;
+        background-color: rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, background-color 0.2s ease;
+      }
+      .circle-menu .item-wrapper .menu-item:hover {
+        background-color: rgba(0, 0, 0, 0.3);
+      }
+      .active .item-wrapper .menu-item:nth-child(1) {
+        transform: translate3d(1em, -7em, 0);
+      }
+      .active .item-wrapper .menu-item:nth-child(2) {
+        transform: translate3d(-3.5em, -6.3em, 0);
+      }
+      .active .item-wrapper .menu-item:nth-child(3) {
+        transform: translate3d(-6.5em, -3.2em, 0);
+      }
+      .active .item-wrapper .menu-item:nth-child(4) {
+        transform: translate3d(-7em, 1em, 0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="circle-menu" id="circle-menu">
+      <a class="menu-btn"><i class="fa fa-plus"></i></a>
+      <nav class="item-wrapper">
+        <a href="#" class="menu-item fa fa-home"></a>
+        <a href="#" class="menu-item fa fa-user"></a>
+        <a href="#" class="menu-item fa fa-home"></a>
+        <a href="#" class="menu-item fa fa-cog"></a>
+      </nav>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $('.menu-btn').click(function(){
+                $('#circle-menu').toggleClass('active');
+            });
+        });
+    </script>
+</body>
+</html>
